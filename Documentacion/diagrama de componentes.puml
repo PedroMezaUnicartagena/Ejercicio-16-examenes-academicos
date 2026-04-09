@@ -1,0 +1,37 @@
+@startuml
+
+package "Adaptadores de Entrada" {
+    [Interfaz Desktop] --> [AsignaturaController]
+}
+
+package "Puertos de Entrada" {
+    interface RegistrarAsignaturaPort
+}
+
+package "Aplicación" {
+    [RegistrarAsignaturaUseCase]
+}
+
+package "Dominio" {
+    [Asignatura]
+}
+
+package "Puertos de Salida" {
+    interface AsignaturaRepositoryPort
+}
+
+package "Adaptadores de Salida" {
+    [AsignaturaRepositoryImpl]
+}
+
+database "Base de Datos" {
+}
+
+[AsignaturaController] --> RegistrarAsignaturaPort
+RegistrarAsignaturaPort --> [RegistrarAsignaturaUseCase]
+[RegistrarAsignaturaUseCase] --> [Asignatura]
+[RegistrarAsignaturaUseCase] --> AsignaturaRepositoryPort
+AsignaturaRepositoryPort --> [AsignaturaRepositoryImpl]
+[AsignaturaRepositoryImpl] --> "Base de Datos"
+
+@enduml
