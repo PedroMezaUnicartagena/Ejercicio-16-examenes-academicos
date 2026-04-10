@@ -2,26 +2,32 @@
 
 package "Adaptadores de Entrada" {
     [Interfaz Desktop] --> [AsignaturaController]
+    [Interfaz Desktop] --> [ProfesorController]
 }
 
 package "Puertos de Entrada" {
     interface RegistrarAsignaturaPort
+    interface RegistrarProfesorPort
 }
 
 package "Aplicación" {
     [RegistrarAsignaturaUseCase]
+    [RegistrarProfesorUseCase]
 }
 
 package "Dominio" {
     [Asignatura]
+    [Profesor]
 }
 
 package "Puertos de Salida" {
     interface AsignaturaRepositoryPort
+    interface ProfesorRepositoryPort
 }
 
 package "Adaptadores de Salida" {
     [AsignaturaRepositoryImpl]
+    [ProfesorRepositoryImpl]
 }
 
 database "Base de Datos" {
@@ -33,5 +39,13 @@ RegistrarAsignaturaPort --> [RegistrarAsignaturaUseCase]
 [RegistrarAsignaturaUseCase] --> AsignaturaRepositoryPort
 AsignaturaRepositoryPort --> [AsignaturaRepositoryImpl]
 [AsignaturaRepositoryImpl] --> "Base de Datos"
+
+
+[ProfesorController] --> RegistrarProfesorPort
+RegistrarProfesorPort --> [RegistrarProfesorUseCase]
+[RegistrarProfesorUseCase] --> [Profesor]
+[RegistrarProfesorUseCase] --> ProfesorRepositoryPort
+ProfesorRepositoryPort --> [ProfesorRepositoryImpl]
+[ProfesorRepositoryImpl] --> "Base de Datos"
 
 @enduml
