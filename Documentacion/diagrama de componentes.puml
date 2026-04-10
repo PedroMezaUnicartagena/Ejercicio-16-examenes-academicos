@@ -1,0 +1,65 @@
+@startuml
+
+package "Adaptadores de Entrada" {
+    [Interfaz Desktop] --> [AsignaturaController]
+    [Interfaz Desktop] --> [ProfesorController]
+    [Interfaz Desktop] --> [EstudianteController]
+}
+
+package "Puertos de Entrada" {
+    interface RegistrarAsignaturaPort
+    interface RegistrarProfesorPort
+    interface RegistrarEstudiantePort
+}
+
+package "Aplicación" {
+    [RegistrarAsignaturaUseCase]
+    [RegistrarProfesorUseCase]
+    [RegistrarEstudianteUseCase]
+}
+
+package "Dominio" {
+    [Asignatura]
+    [Profesor]
+    [Estudiante]
+}
+
+package "Puertos de Salida" {
+    interface AsignaturaRepositoryPort
+    interface ProfesorRepositoryPort
+    interface EstudianteRepositoryPort
+}
+
+package "Adaptadores de Salida" {
+    [AsignaturaRepositoryImpl]
+    [ProfesorRepositoryImpl]
+    [EstudianteRepositoryImpl]
+}
+
+database "Base de Datos" {
+}
+
+[AsignaturaController] --> RegistrarAsignaturaPort
+RegistrarAsignaturaPort --> [RegistrarAsignaturaUseCase]
+[RegistrarAsignaturaUseCase] --> [Asignatura]
+[RegistrarAsignaturaUseCase] --> AsignaturaRepositoryPort
+AsignaturaRepositoryPort --> [AsignaturaRepositoryImpl]
+[AsignaturaRepositoryImpl] --> "Base de Datos"
+
+
+[ProfesorController] --> RegistrarProfesorPort
+RegistrarProfesorPort --> [RegistrarProfesorUseCase]
+[RegistrarProfesorUseCase] --> [Profesor]
+[RegistrarProfesorUseCase] --> ProfesorRepositoryPort
+ProfesorRepositoryPort --> [ProfesorRepositoryImpl]
+[ProfesorRepositoryImpl] --> "Base de Datos"
+
+
+[EstudianteController] --> RegistrarEstudiantePort
+RegistrarEstudiantePort --> [RegistrarEstudianteUseCase]
+[RegistrarEstudianteUseCase] --> [Estudiante]
+[RegistrarEstudianteUseCase] --> EstudianteRepositoryPort
+EstudianteRepositoryPort --> [EstudianteRepositoryImpl]
+[EstudianteRepositoryImpl] --> "Base de Datos"
+
+@enduml
